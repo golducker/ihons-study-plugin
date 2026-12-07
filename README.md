@@ -1,266 +1,135 @@
 # Học mọi môn cùng AI · i-Hons Study Plugin
 
-Sáu skill này giúp bạn học với tài liệu của từng môn. Bạn có thể nhờ AI giải thích một khái niệm trong slide, hỏi lại từng bước trong lập luận của mình hoặc tạo đề luyện từ đề cương. Video và các ví dụ bên dưới dùng môn Quản trị nhân lực (HRM) để minh họa. Khi học môn khác, hãy thay slide mẫu bằng tài liệu của lớp và nói rõ phần bạn muốn luyện.
+Bộ sáu skill giúp bạn viết prompt, luyện vấn đáp, kiểm tra lập luận và sửa bài của chính mình.
 
-Một *skill* là một bộ hướng dẫn cho AI làm một việc cụ thể. Plugin i-Hons gom sáu skill để bạn có thể cài cả bộ cho thư mục môn học.
+---
 
-## Cài bộ skill trên máy tính
+<a id="cai-dat"></a>
 
-Mở công cụ AI bạn đang dùng và dán câu dưới đây. Với Codex, Claude Code hoặc Antigravity, hãy mở **thư mục môn học** trong ứng dụng trước để AI có chỗ cài skill.
+## 1. Cài đặt trên máy tính
 
-```text
-Giúp mình cài bộ skill i-Hons từ https://github.com/golducker/ihons-study-plugin cho thư mục môn học đang mở. Nếu không đọc được link, bảo mình gửi file. Nếu chỉ đang chat, hướng dẫn mình dùng Prompt Kit ngay trong cuộc trò chuyện này. Xong, cho mình thử mẫu goal.
-```
+### Dùng Codex, Claude Code hoặc Antigravity
 
-Nếu Prompt Kit đã chạy, bạn có thể bắt đầu học. Nếu chưa, chọn mục có tên ứng dụng của bạn bên dưới.
-
-### ChatGPT, Claude hoặc Gemini trên trình duyệt
-
-1. Mở một cuộc trò chuyện mới. Cách này dùng được với cả tài khoản miễn phí và trả phí.
-2. Trên trang GitHub này, mở **skills → prompt-kit → SKILL.md**, chọn **Raw**, rồi sao chép nội dung và dán vào chat. Muốn dùng skill khác, chọn thư mục mang tên skill đó.
-3. Dán một đoạn bài giảng hoặc dùng nút **+** để gửi slide. Gõ `Use the goal template to rewrite “Help me study this topic.” Prompt only.` Khi thấy **Goal**, **Context** và **Done when**, bạn đã dùng được Prompt Kit trong cuộc trò chuyện này.
-
-### Claude Code
-
-Mở Claude Code trong thư mục môn học bằng tài khoản có quyền dùng Claude Code. Gửi hai lệnh dưới đây, mỗi lần một dòng.
+Mở thư mục môn học trong ứng dụng bạn đang dùng, rồi dán câu này vào ô chat:
 
 ```text
-/plugin marketplace add golducker/ihons-study-plugin
-/plugin install ihons@ihons-study
+Hãy cài cả sáu skill từ https://github.com/golducker/ihons-study-plugin cho thư mục môn học đang mở. Dùng cách cài phù hợp với ứng dụng của mình. Khi xong, cho mình biết đã cài những skill nào và cách gọi Prompt Kit.
 ```
 
-Chọn **Install for you, in this repo only** để cài riêng cho môn này. Mở lại phiên và gõ `/ihons:prompt-kit goal: Help me study this topic. Prompt only.` Nếu đang dùng Claude Free, bạn có thể làm theo mục trình duyệt ở trên.
+Để kiểm tra, mở lại thư mục môn trong phiên mới rồi gõ `$prompt-kit` ở **Codex**, `/ihons:prompt-kit` ở **Claude Code**, hoặc `/prompt-kit` ở **Antigravity App**. Trong **Antigravity IDE**, gõ `Use the prompt-kit skill`.
 
-### Codex hoặc Google Antigravity
+**Nếu AI chưa cài được:**
 
-1. Trên GitHub, chọn **Code → Download ZIP**. Trên Windows, nhấp phải tệp ZIP và chọn **Extract All**. Trên Mac, nhấp đúp tệp ZIP.
-2. Trong thư mục môn học, tạo thư mục `.agents`. Chép thư mục `skills` vừa giải nén vào đó. Nếu đã có `.agents/skills`, chép sáu thư mục skill con vào bên trong. Kiểm tra bạn thấy `.agents/skills/prompt-kit/SKILL.md`.
-3. Mở lại thư mục môn trong ứng dụng. Với **Codex**, gõ `$prompt-kit goal: Help me study this topic. Prompt only.` Với **Antigravity App**, gõ `/prompt-kit goal: Help me study this topic. Prompt only.` Với **Antigravity IDE**, gõ `Use the prompt-kit skill to rewrite my study goal. Prompt only.`
+- **Claude Code:** gửi lần lượt `/plugin marketplace add golducker/ihons-study-plugin` và `/plugin install ihons@ihons-study`, rồi chọn **Install for you, in this repo only**.
+- **Codex hoặc Antigravity:** tải và giải nén repo theo bước 1 bên dưới. Trong thư mục môn, tạo thư mục `.agents` rồi chép cả thư mục `skills` vừa giải nén vào đó. Kiểm tra có tệp `.agents/skills/prompt-kit/SKILL.md`.
 
-Bạn có thể thử Codex và Antigravity bằng tài khoản cá nhân miễn phí. Hạn mức tùy gói.
+---
 
-### Thử ngay trong chat miễn phí
+### Dùng ChatGPT, Claude hoặc Gemini trên trình duyệt
 
-Nếu đang dùng ChatGPT, Claude hoặc Gemini và muốn thử trước khi cài, hãy sao chép nguyên đoạn dưới đây vào một cuộc trò chuyện mới. Ví dụ này có sẵn cả tài liệu lẫn yêu cầu. Khi ứng dụng hỏi lại, bạn có thể bổ sung điều mình hay nhầm.
+Cách này dùng được với tài khoản miễn phí và trả phí.
 
-```text
-My course notes: Hard HRM prioritises business targets. Soft HRM emphasises employee voice and long-term development. Company A approves training only if it expects a lower cost per order. Company B lets employees choose skills for their career paths.
+1. [Tải bộ ZIP](https://github.com/golducker/ihons-study-plugin/archive/refs/heads/main.zip), hoặc bấm nút xanh **Code → Download ZIP** phía trên danh sách tệp. Vào thư mục **Downloads**. Trên Windows, nhấp phải tệp vừa tải, chọn **Extract All → Extract**. Trên Mac, nhấp đúp tệp ZIP.
+2. Trong một chat mới, bấm **+** cạnh ô nhập. Chọn **Add photos & files** trên ChatGPT, **Add files or photos** trên Claude, hoặc **Upload files** trên Gemini. Mở thư mục vừa giải nén → **imports** → chọn **iHons-Study-Skills.txt**. Tệp này chứa cả sáu skill.
+3. Gửi `Hãy dùng Prompt Kit trong tệp đính kèm để giúp tôi viết lại yêu cầu tiếp theo.` Sau đó nhập yêu cầu của bạn. Để đổi skill, gọi tên skill mới trong cùng cuộc trò chuyện. Khi mở chat mới, đính kèm lại tệp TXT. Nếu hết lượt tải tệp, mở tệp TXT, sao chép phần của skill cần dùng và dán vào chat.
 
-I keep mixing up soft HRM and hard HRM. Rewrite “Help me study HRM” as a prompt with Goal, Context and Done when. Use my notes. Include two things I should be able to do on my own. Give me the prompt only.
-```
+**Muốn lưu một skill trong Claude để dùng ở những chat sau?** Vào **Settings → Capabilities**, bật **Code execution and file creation** (hoặc **Create and edit files**). Vào **Customize → Skills → + → Create skill → Upload a skill**. Trong **imports**, chọn ZIP mang tên skill, chẳng hạn **prompt-kit.zip**, rồi bật skill đó.
 
-Bạn sẽ thấy một câu lệnh mới với hai tiêu chí có thể tự kiểm tra, chẳng hạn phân loại được hai công ty và nêu được một dữ kiện cho mỗi lựa chọn. Đọc lại câu lệnh đó, sửa nếu cần rồi gửi nó để bắt đầu học. Đây là cách thử việc viết lại prompt ngay trong chat. Để gọi lại cả bộ skill từ thư mục môn, làm theo mục cài đặt của ứng dụng ở trên.
+[Đính kèm tệp trong ChatGPT](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt) · [Nhập skill vào Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude) · [Đính kèm tệp trong Gemini](https://support.google.com/gemini/answer/14903178?hl=en)
 
-### Ghi chú mẫu cho các bài thực hành
+---
 
-Bạn đã có slide của lớp thì dùng slide của mình. Nếu muốn làm đúng các ví dụ ở dưới, dán bốn ghi chú giả định sau vào cùng cuộc trò chuyện. Khi dùng ứng dụng làm việc với thư mục, có thể lưu chúng vào một tệp tên `hrm-slides.md` trong thư mục môn học.
+<a id="cach-dung"></a>
 
-```text
-Slide 1 — Hard and soft HRM
-Hard HRM treats people as a resource to allocate against business targets. Soft HRM emphasises commitment, employee voice and long-term development. A firm can use both.
+## 2. Cách dùng sáu skill
 
-Slide 2 — Two training decisions
-Company A approves training only if it expects the course to reduce cost per order. Company B lets employees choose the skills they need for their career paths. Both companies pay for training.
+Ví dụ bên dưới dùng **Claude Code**. Trong **Codex**, đổi `/ihons:tên-skill` thành `$tên-skill`. Trong **Antigravity App**, dùng `/tên-skill`. Trong **Antigravity IDE**, yêu cầu AI dùng skill theo tên. Với **ChatGPT, Claude hoặc Gemini** bản chat, sau khi đính kèm tệp TXT, gọi tên skill bằng lời thường. Ví dụ: `Dùng Caveman trong tệp đã gửi. Giải thích chi phí cơ hội bằng một câu.`
 
-Slide 3 — Who may apply for a management role abroad?
-Ethnocentric: parent-country nationals. Polycentric: host-country nationals.
-Regiocentric: candidates from a specified region. Geocentric: qualified people worldwide.
-The parent country is where the multinational is headquartered. The host country is where the subsidiary operates.
+### Prompt Kit
 
-Slide 4 — Change one fact
-A Japanese company hires a Thai manager for its Vietnamese subsidiary. In the first case, only ASEAN candidates may apply. In the second case, qualified candidates worldwide may apply. The same person is hired both times.
-```
+Biến một yêu cầu chung chung thành prompt rõ mục tiêu. Gõ `/ihons:prompt-kit` để xem danh sách, hoặc `/ihons:prompt-kit tên-mẫu: yêu cầu`. Mặc định AI thực hiện mẫu. Thêm `prompt only` nếu bạn muốn đọc và sửa prompt trước.
 
-## Cách gọi và sử dụng sáu skill
-
-Bảng dưới dành cho công cụ đã cài bộ skill. Bạn gõ lệnh vào **ô trò chuyện của AI**.
-
-| Skill | Bạn cần làm gì? | Claude Code | Codex | Antigravity App |
-| --- | --- | --- | --- | --- |
-| Prompt Kit | Viết lại prompt, chọn mục tiêu hoặc lên dàn ý | `/ihons:prompt-kit` | `$prompt-kit` | `/prompt-kit` |
-| Grill Me | Tự bảo vệ một lập luận qua từng câu hỏi | `/ihons:grill-me` | `$grill-me` | `/grill-me` |
-| Slide Viva | Luyện vấn đáp từ slide của lớp | `/ihons:slide-viva` | `$slide-viva` | `/slide-viva` |
-| Caveman | Rút một khái niệm khó thành câu dễ nhớ | `/ihons:caveman` | `$caveman` | `/caveman` |
-| Ponytail | Sửa đúng phần cần sửa trong trang ôn tập | `/ihons:ponytail` | `$ponytail` | `/ponytail` |
-| Humanizer | Biên tập câu chữ và giữ nguyên ý của người viết | `/ihons:humanizer` | `$humanizer` | `/humanizer` |
-
-Các khối lệnh bên dưới viết cho Claude Code. Trong Codex và Antigravity App, thay phần đầu bằng lệnh ở cột tương ứng, giữ phần yêu cầu tiếng Anh. Chẳng hạn, trong Codex, gõ `$prompt-kit goal: Help me study HRM. Prompt only.`
-
-**Trong Antigravity IDE**, bạn có thể chỉ thẳng tệp để agent đọc. Đổi tên thư mục skill và phần yêu cầu khi thử bài khác.
-
-```text
-Read .agents/skills/prompt-kit/SKILL.md and hrm-slides.md. Use the goal template. Help me study HRM. Prompt only.
-```
-
-**Trong ChatGPT, Claude hoặc Gemini bản chat**, cả tài khoản miễn phí và trả phí đều có thể thử bằng cách dán văn bản. Mỗi bài thực hành bên dưới có một câu tiếng Anh để dán trực tiếp vào chat cùng ghi chú mẫu. Nếu đã tải bộ skill về máy, bạn có thể gửi thêm tệp `SKILL.md` của skill tương ứng để AI dùng đầy đủ hướng dẫn. Ví dụ, sau khi đính kèm Prompt Kit và slide, bạn gõ:
-
-```text
-Follow the Prompt Kit instructions I attached or pasted. Use my HRM slides as the source. Use the goal template. Help me study HRM. Prompt only.
-```
-
-### Prompt Kit · Từ “giúp tôi ôn HRM” đến mục tiêu có thể kiểm tra
-
-Bạn đã đưa vào slide 1 và 2. Hãy cho AI biết mình đang vướng ở đâu bằng một câu, chẳng hạn `I keep mixing up soft HRM and hard HRM.` Sau đó gửi yêu cầu ban đầu, dù câu chữ còn chung chung.
-
-```text
-/ihons:prompt-kit goal: Help me study HRM. Prompt only.
-```
-
-Với `goal`, Prompt Kit viết rõ bạn học để làm gì, dựa vào tài liệu nào và đến đâu thì coi như làm được. Thêm `prompt only` để đọc và chỉnh câu lệnh trước khi cho AI làm bài. Một kết quả bạn có thể nhận được
-
-```text
-Goal: Help me distinguish soft HRM from hard HRM in training decisions.
-Context: I mix up these approaches. Use slides 1 and 2 of my HRM notes.
-Done when:
-1. I can explain one difference using the definition on slide 1.
-2. I can classify both training decisions on slide 2 and give one reason for each. Wait for my reasons before showing the answers.
-Before starting, restate my goal. Ask me for any missing context.
-```
-
-Nếu hai tiêu chí đúng nhu cầu, gửi lại prompt vừa nhận để bắt đầu ôn. Nếu đã có một đề bài nhưng chưa biết một người làm HR sẽ phân tích thế nào, thử mẫu `deeper`.
-
-```text
-/ihons:prompt-kit deeper: Help me analyse Company A's training decision using slides 1 and 2.
-```
-
-AI xem xét điều chuyên gia sẽ hỏi thêm, tài liệu gốc cần đọc, phương pháp và bằng chứng để kiểm tra kết luận. Một đề bài sau khi viết lại có thể là *“Quote Company A's approval rule from slide 2. Compare it with the definitions on slide 1. Which definition fits, and what further evidence could change your conclusion?”* Bạn có thể dùng đề này để tự làm bài.
-
-Nếu chỉ gõ `/ihons:prompt-kit`, bạn sẽ thấy danh sách mẫu để chọn. Thêm `prompt only` hoặc `chỉ viết prompt` để đọc câu lệnh mới trước khi chạy. Ở chế độ mặc định, AI áp dụng mẫu vào việc bạn giao. Nếu bạn chưa cho biết chủ đề hoặc nguồn tài liệu, skill có thể để `[…]` cho bạn điền.
-
-**Lên dàn ý trước khi dựng trang ôn.** Gửi `/ihons:prompt-kit outline: Plan an HRM guide with Concepts, Practice and Mock exam. Flag gaps in my slides.` Đọc các mục, rồi gửi `Build this outline as a single HTML file named hrm-review.html.` khi đã đồng ý.
-
-**13 mẫu trong Prompt Kit**
-
-| Khi bạn cần | Mẫu phù hợp |
+| Việc cần làm | Mẫu |
 | --- | --- |
-| Bắt đầu một bài tập | `goal` xác định mục tiêu, bối cảnh và 2–4 tiêu chí hoàn thành. `deeper` viết lại đề bài theo cách chuyên gia sẽ tiếp cận. `outline` lập dàn ý theo từng phần hoặc từng slide để bạn duyệt. |
-| Tìm ý tưởng hoặc thử một lập luận | `spread` đề xuất nhiều hướng khác nhau. `challenge` tìm ba phản biện mạnh nhất dựa trên tài liệu bạn gửi. `openings` viết mười cách mở bài để bạn chọn. |
-| Theo một bài dài qua nhiều lượt chat | `finish` làm rõ điểm hoàn thành và tình huống cần hỏi bạn. `handoff` chuẩn bị bản bàn giao chi tiết cho chat mới. `restart` tóm tắt cuộc trò chuyện trong mười dòng để tiếp tục nhanh. |
-| Kiểm tra tài liệu hoặc thông tin đã lưu | `check-dates` đối chiếu ngày, thứ và hạn nộp. `check-deck` so số trên biểu đồ với bảng dữ liệu. `check-sheet` rà và sửa công thức, số gõ trực tiếp ở ô cần dùng công thức và tham chiếu ô. `memory` giúp bạn duyệt những gì AI ghi nhớ trước khi áp dụng thay đổi. |
-
-**Thử trong chat.** Sau khi dán ghi chú hoặc bài làm, gửi yêu cầu này.
+| Bắt đầu | `goal` xác định mục tiêu và 2–4 tiêu chí hoàn thành. `deeper` viết lại đề bài theo cách chuyên gia chọn nguồn, phương pháp và kiểm chứng. `outline` lập dàn ý để duyệt. |
+| Phát triển ý | `spread` đề xuất nhiều hướng khác nhau. `challenge` phản biện lập luận dựa trên tài liệu. `openings` viết mười cách mở đầu. |
+| Tiếp tục việc dài | `finish` chốt điều kiện hoàn thành. `handoff` bàn giao cho chat mới. `restart` tóm tắt trong mười dòng để tiếp tục. |
+| Rà soát | `check-dates` kiểm tra ngày và hạn nộp. `check-deck` đối chiếu biểu đồ với bảng số liệu. `check-sheet` rà và sửa công thức, tham chiếu ô. `memory` cho bạn duyệt thông tin AI đã ghi nhớ. |
 
 ```text
-Rewrite my study request using Goal, Context and Done when. Give me two measurable checks based on the notes above. Return only the new prompt.
+/ihons:prompt-kit goal: Help me understand opportunity cost. Prompt only.
 ```
 
-### Grill Me · Thử sức với lập luận mình vừa viết
-
-Giả sử bạn cho rằng cứ đầu tư đào tạo nhân viên là *soft HRM*. Dùng Grill Me để tìm xem luận điểm này đứng vững ở đâu.
+**Ví dụ kết quả**
 
 ```text
-/ihons:grill-me Use slides 1 and 2. Challenge my claim that any company that funds training uses soft HRM. Ask me one question at a time and wait for my answer.
+Goal: Help me identify opportunity cost in a decision.
+Context: Use a choice between two electives.
+Done when: I can name the next-best alternative and explain what I give up.
 ```
 
-- **AI hỏi** “What must training achieve for Company A to approve it?”
-- **Bạn đáp** “Company A must expect the course to reduce cost per order.”
-- **AI có thể phản hồi** “That is a business target, which supports a hard HRM interpretation. What guides Company B's training choices?”
+---
 
-Lượt hỏi đầu dừng để bạn trả lời. Sau lượt thứ hai, mở slide 2 và sửa lập luận của mình bằng chi tiết phân biệt hai công ty.
+### Ponytail
 
-**Thử trong chat.** Sau khi dán ghi chú hoặc bài làm, gửi yêu cầu này.
+Giúp AI sửa đúng phần mã cần thiết và có thể tiết kiệm token. Gõ `/ihons:ponytail` để bật, hoặc thêm một mức sau lệnh. `lite` làm theo yêu cầu và gợi ý cách đơn giản hơn. `full` (mặc định) chọn thay đổi nhỏ nhất giải quyết đủ việc. `ultra` còn hỏi lại về phần có thể bỏ. Tắt bằng `/ihons:ponytail off`, `stop ponytail` hoặc `normal mode`.
 
 ```text
-Challenge my claim that all employee training is soft HRM. Use slides 1 and 2. Ask one question at a time and wait for my answer.
+/ihons:ponytail full
 ```
 
-### Slide Viva · Đổi một dữ kiện để tự kiểm tra
+Gửi tiếp `Change only the text of <button>Go</button> to “Start quiz”.`
 
-Bạn nhớ tên bốn chính sách tuyển quản lý nhưng hay nhìn quốc tịch của người trúng tuyển để đoán đáp án. Dùng slide 3 làm bảng tra và slide 4 làm đề vấn đáp.
+**Ví dụ kết quả** · `<button>Start quiz</button>`.
+
+---
+
+### Humanizer
+
+Gõ `/ihons:humanizer` kèm đoạn cần sửa. AI biên tập câu chữ cho tự nhiên và giữ ý của người viết.
 
 ```text
-/ihons:slide-viva Use slides 3 and 4 to quiz me on international staffing. Start with the ASEAN-only case. Wait for my answer, cite the slide in your feedback and change one fact if my reasoning is wrong.
+/ihons:humanizer Rewrite this sentence plainly: “It is important to note that sales fell by 8%.”
 ```
 
-AI hỏi *“Only ASEAN candidates may apply. A Thai manager is hired. Which staffing policy is this, and why?”* Giả sử bạn đáp *“Geocentric because the hire is Thai.”* AI có thể phản hồi *“Regiocentric. Eligibility is limited to one region (slides 3 and 4). Now the same manager wins, but qualified people worldwide could apply. Which policy applies now?”*
+**Ví dụ kết quả** · “Sales fell by 8%.”
 
-Hãy trả lời trước khi mở slide 4. Ở lượt này, *“Geocentric, because candidates worldwide were eligible”* giải thích được vì sao đổi đáp án dù vẫn là người quản lý ấy.
+---
 
-**Thử trong chat.** Sau khi dán ghi chú hoặc bài làm, gửi yêu cầu này.
+### Grill Me
+
+Gõ `/ihons:grill-me` kèm ý tưởng, kế hoạch hoặc lập luận còn mơ hồ để AI phỏng vấn kỹ. Với kế hoạch, AI hỏi theo từng vòng. Thêm `Ask one question at a time.` để AI hỏi từng câu rồi chờ bạn.
 
 ```text
-Use slides 3 and 4 to quiz me on the ASEAN-only case. Wait for my answer, explain it using the slide, then change one fact and ask again.
+/ihons:grill-me I want to study why students skip lectures. Ask one question at a time.
 ```
 
-### Caveman · Rút một lời giải thành một dòng để làm thẻ ôn
+**Ví dụ kết quả** · AI hỏi “Which group of students do you want to study?” rồi chờ bạn trả lời.
 
-Caveman giải thích theo kiểu “người tiền sử”. Skill dùng câu ngắn, từ quen, vẫn giữ thuật ngữ môn học và điều kiện quyết định đáp án. Bật Caveman rồi gửi câu hỏi ở lượt kế tiếp.
+---
+
+### Slide Viva
+
+Gõ `/ihons:slide-viva` kèm chủ đề và slide hoặc đoạn trích của bạn. AI hỏi từng câu, nhận xét dựa trên slide và đổi một dữ kiện nếu bạn trả lời sai. Gõ `Recap` để ôn lại hoặc `Stop` để dừng.
 
 ```text
-/ihons:caveman
+/ihons:slide-viva Slide 3: A variable cost changes with output. Quiz me on this concept.
 ```
+
+**Ví dụ kết quả** · “A bakery buys more flour as it makes more bread. What type of cost is the flour?”
+
+---
+
+### Caveman
+
+Gõ `/ihons:caveman` để AI giải thích theo “ngôn ngữ người tiền sử”, a.k.a. dễ hiểu nhất có thể. Chế độ này giữ thuật ngữ và điều kiện quan trọng. Hỏi `Is Caveman on?` để kiểm tra. Gõ `stop caveman` hoặc `normal mode` để tắt.
 
 ```text
-Use slide 4. Explain the ASEAN-only answer in one line. Keep the HRM term.
+/ihons:caveman Explain opportunity cost in one line.
 ```
 
-Một dòng đủ dùng là *“Only ASEAN candidates qualify. One region. Regiocentric.”* Đối chiếu với slide 3 rồi ghi câu này vào mặt sau thẻ ôn. Để trở lại cách giải thích bình thường trong cùng cuộc trò chuyện, gửi:
+**Ví dụ kết quả** · “Opportunity cost is the value of the best alternative you give up.”
 
-```text
-stop caveman
-```
+---
 
-**Thử trong chat.** Sau khi dán ghi chú hoặc bài làm, gửi yêu cầu này.
-
-```text
-Explain the ASEAN-only staffing decision from slide 4 in one short line. Use everyday words and keep the HRM term.
-```
-
-### Ponytail · Chỉnh một nút trên trang ôn tập
-
-Ponytail giúp giới hạn phần mã AI cần sửa. Giả sử bạn đã có trang ôn HTML và muốn nút tạo đề nổi bật hơn. Nếu chưa có trang để thử, gửi câu này trước:
-
-```text
-Create a standalone hrm-review.html with a visible practice question and a “New mock exam” button that cycles between two HRM questions. Use my HRM slides.
-```
-
-Mở `hrm-review.html` trong trình duyệt và bấm thử nút. Trong Claude Code, gửi lần lượt hai tin nhắn:
-
-```text
-/ihons:ponytail lite
-```
-
-```text
-Edit hrm-review.html. Make only the “New mock exam” button easier to see by increasing its contrast. Keep its current behaviour.
-```
-
-Một thay đổi phù hợp là thêm nền vàng và chữ tối cho nút. Mở lại trang, bấm hai lần và kiểm tra câu hỏi vẫn đổi. Trong chat thường, gửi kèm mã HTML hiện tại. Nếu AI trả về toàn bộ mã mới, lưu thành tệp `.html` để mở thử. Sửa ít mã có thể giúp dùng ít token hơn, mức tiết kiệm phụ thuộc vào công việc và đầu ra.
-
-**Thử trong chat.** Sau khi dán ghi chú hoặc bài làm, gửi yêu cầu này.
-
-```text
-I will paste the HTML of my study page. Change only the contrast of the New mock exam button. Keep its current behaviour. Show me the change.
-```
-
-### Humanizer · Biên tập một câu tiếng Anh mà vẫn giữ đúng lập luận
-
-Bạn đã viết xong ý chính nhưng câu mở đầu còn dài. Cho Humanizer biết chi tiết nào phải giữ, nhất là điều kiện và dẫn nguồn.
-
-```text
-/ihons:humanizer Edit this sentence for my HRM paper. Preserve the condition, metric and citation.
-“It is important to note that Company A approves training only if it expects the course to reduce cost per order (slide 2).”
-```
-
-Câu cuối sau khi sửa có thể là *“Company A approves training only if it expects the course to reduce cost per order (slide 2).”* So hai bản với slide 2. Cụm *only if* vẫn là điều kiện duyệt khóa học, *cost per order* vẫn là thước đo, và người đọc vẫn lần được về slide để kiểm tra.
-
-**Thử trong chat.** Sau khi dán ghi chú hoặc bài làm, gửi yêu cầu này.
-
-```text
-Edit this sentence for clarity. Keep the condition, metric and source: “It is important to note that Company A approves training only if it expects the course to reduce cost per order (slide 2).”
-```
-
-## Áp dụng cho môn của bạn
-
-Đổi tên môn, chủ đề và nguồn tài liệu trong câu lệnh. Ví dụ với Kinh tế vi mô, bạn có thể thay việc phân biệt hai cách quản trị nhân lực bằng việc phân biệt **dịch chuyển đường cầu** và **di chuyển dọc theo đường cầu**. Sau đó yêu cầu AI cho hai tình huống để tự vẽ đồ thị và giải thích.
-
-Để dựng một trang ôn cho bất kỳ môn nào, thay phần trong ngoặc vuông rồi gửi ba dòng sau. Dòng `Effort` chỉ rõ việc cần AI làm kỹ.
-
-```text
-Scope: Use my [course] slides and exam outline to cover [topics].
-Effort: Check each concept against the slides, cite the slide or heading, and flag gaps before drafting practice questions.
-Output: Create one standalone English HTML file with Concepts, Practice and Mock exam tabs. Write original practice questions and add a New mock exam button. Reveal answers after I submit.
-```
-
-Nếu AI có quyền làm việc với thư mục, yêu cầu nó lưu tệp tại đó. Nếu AI trả mã trong chat, sao chép từ `<!doctype html>` đến `</html>`, dán vào trình soạn văn bản thuần, lưu tên `review.html` với mã hóa UTF-8 rồi nhấp đúp để mở bằng trình duyệt. Trên Windows, chọn **Save as type → All files** nếu Notepad tự thêm đuôi `.txt`. Làm một câu và đối chiếu lời giải với slide của lớp.
-
-Sản phẩm của **Ban Chuyên môn, Mạng lưới Sinh viên i-Hons**. [Tác giả và giấy phép của từng skill](THIRD-PARTY-NOTICES.md)
+Sản phẩm của **Ban Chuyên môn, Mạng lưới Sinh viên i-Hons**. [Ghi công và giấy phép](THIRD-PARTY-NOTICES.md)
