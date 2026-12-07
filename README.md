@@ -4,13 +4,40 @@ Sáu skill này giúp bạn học với tài liệu của từng môn. Bạn có
 
 Một *skill* là một bộ hướng dẫn cho AI làm một việc cụ thể. Plugin i-Hons gom sáu skill để bạn có thể cài cả bộ cho thư mục môn học.
 
-## Bắt đầu bằng một câu lệnh
+## Cài bộ skill trên máy tính
 
-**Sao chép câu dưới đây vào công cụ AI bạn đang dùng.** Nếu dùng Codex, Claude Code hoặc Google Antigravity trên máy tính, mở thư mục môn học trước.
+Mở công cụ AI bạn đang dùng và dán câu dưới đây. Với Codex, Claude Code hoặc Antigravity, hãy mở **thư mục môn học** trong ứng dụng trước để AI có chỗ cài skill.
 
 ```text
 Giúp mình cài bộ skill i-Hons từ https://github.com/golducker/ihons-study-plugin cho thư mục môn học đang mở. Nếu không đọc được link, bảo mình gửi file. Nếu chỉ đang chat, hướng dẫn mình dùng Prompt Kit ngay trong cuộc trò chuyện này. Xong, cho mình thử mẫu goal.
 ```
+
+Nếu Prompt Kit đã chạy, bạn có thể bắt đầu học. Nếu chưa, chọn mục có tên ứng dụng của bạn bên dưới.
+
+### ChatGPT, Claude hoặc Gemini trên trình duyệt
+
+1. Mở một cuộc trò chuyện mới. Cách này dùng được với cả tài khoản miễn phí và trả phí.
+2. Trên trang GitHub này, mở **skills → prompt-kit → SKILL.md**, chọn **Raw**, rồi sao chép nội dung và dán vào chat. Muốn dùng skill khác, chọn thư mục mang tên skill đó.
+3. Dán một đoạn bài giảng hoặc dùng nút **+** để gửi slide. Gõ `Use the goal template to rewrite “Help me study this topic.” Prompt only.` Khi thấy **Goal**, **Context** và **Done when**, bạn đã dùng được Prompt Kit trong cuộc trò chuyện này.
+
+### Claude Code
+
+Mở Claude Code trong thư mục môn học bằng tài khoản có quyền dùng Claude Code. Gửi hai lệnh dưới đây, mỗi lần một dòng.
+
+```text
+/plugin marketplace add golducker/ihons-study-plugin
+/plugin install ihons@ihons-study
+```
+
+Chọn **Install for you, in this repo only** để cài riêng cho môn này. Mở lại phiên và gõ `/ihons:prompt-kit goal: Help me study this topic. Prompt only.` Nếu đang dùng Claude Free, bạn có thể làm theo mục trình duyệt ở trên.
+
+### Codex hoặc Google Antigravity
+
+1. Trên GitHub, chọn **Code → Download ZIP**. Trên Windows, nhấp phải tệp ZIP và chọn **Extract All**. Trên Mac, nhấp đúp tệp ZIP.
+2. Trong thư mục môn học, tạo thư mục `.agents`. Chép thư mục `skills` vừa giải nén vào đó. Nếu đã có `.agents/skills`, chép sáu thư mục skill con vào bên trong. Kiểm tra bạn thấy `.agents/skills/prompt-kit/SKILL.md`.
+3. Mở lại thư mục môn trong ứng dụng. Với **Codex**, gõ `$prompt-kit goal: Help me study this topic. Prompt only.` Với **Antigravity App**, gõ `/prompt-kit goal: Help me study this topic. Prompt only.` Với **Antigravity IDE**, gõ `Use the prompt-kit skill to rewrite my study goal. Prompt only.`
+
+Bạn có thể thử Codex và Antigravity bằng tài khoản cá nhân miễn phí. Hạn mức tùy gói.
 
 ### Thử ngay trong chat miễn phí
 
@@ -22,7 +49,7 @@ My course notes: Hard HRM prioritises business targets. Soft HRM emphasises empl
 I keep mixing up soft HRM and hard HRM. Rewrite “Help me study HRM” as a prompt with Goal, Context and Done when. Use my notes. Include two things I should be able to do on my own. Give me the prompt only.
 ```
 
-Bạn sẽ thấy một câu lệnh mới với hai tiêu chí có thể tự kiểm tra, chẳng hạn phân loại được hai công ty và nêu được một dữ kiện cho mỗi lựa chọn. Đọc lại câu lệnh đó, sửa nếu cần rồi gửi nó để bắt đầu học. Đây là cách thử việc viết lại prompt ngay trong chat. Để lưu và gọi lại đầy đủ bộ skill, làm theo mục ứng dụng của bạn bên dưới.
+Bạn sẽ thấy một câu lệnh mới với hai tiêu chí có thể tự kiểm tra, chẳng hạn phân loại được hai công ty và nêu được một dữ kiện cho mỗi lựa chọn. Đọc lại câu lệnh đó, sửa nếu cần rồi gửi nó để bắt đầu học. Đây là cách thử việc viết lại prompt ngay trong chat. Để gọi lại cả bộ skill từ thư mục môn, làm theo mục cài đặt của ứng dụng ở trên.
 
 ### Ghi chú mẫu cho các bài thực hành
 
@@ -43,98 +70,6 @@ The parent country is where the multinational is headquartered. The host country
 Slide 4 — Change one fact
 A Japanese company hires a Thai manager for its Vietnamese subsidiary. In the first case, only ASEAN candidates may apply. In the second case, qualified candidates worldwide may apply. The same person is hired both times.
 ```
-
-## Cài đặt trên công cụ bạn đang dùng
-
-Nếu AI đã cài giúp bạn sau khi nhận câu lệnh đầu trang, kéo xuống phần **Thử trong một phút** để kiểm tra. Nếu bạn đang dùng chat trên điện thoại, hãy thử ngay bằng cách dán bài mẫu. Muốn gọi lại cả sáu skill trong những buổi học sau, hãy chọn cách cài phù hợp với ứng dụng mình dùng.
-
-Nếu chỉ cần hỏi vài khái niệm, hãy thử trọn bài mẫu trên gói miễn phí trước. Khoảng nửa triệu đồng mỗi tháng là khoản chi đáng cân nhắc với sinh viên. Khi bạn thường xuyên đối chiếu nhiều chương qua nhiều lượt, một gói trả phí như ChatGPT Plus có thể cho bạn thêm lựa chọn mô hình và hạn mức cao hơn. [Quyền lợi ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)
-
-### Chuẩn bị tài liệu trên điện thoại hoặc máy tính
-
-- **Dùng thử trong chat.** Chép nội dung bài mẫu ngay trong README này vào cuộc trò chuyện. Bạn cũng có thể dùng một đoạn slide của lớp. Để chat đọc nguyên bản một skill, lấy tệp `SKILL.md` tương ứng trong bộ đã tải về. Ví dụ, tệp của Prompt Kit nằm ở `skills/prompt-kit/SKILL.md`. Trên GitHub, bạn cũng có thể mở tệp này rồi chọn **Raw** để sao chép văn bản.
-- **Tải cả bộ.** Trên trang GitHub của plugin, bấm nút **Code → Download ZIP**. Vào thư mục **Downloads**. Trên Windows, nhấp phải tệp ZIP và chọn **Extract All… → Extract**. Trên macOS, nhấp đúp tệp ZIP. Mở thư mục vừa giải nén cho đến khi thấy `README.md` và thư mục `skills`.
-- **Tạo thư mục môn.** Trong **Documents**, tạo một thư mục mang tên môn và chép tài liệu của bạn vào đó. Các lệnh minh họa bên dưới dùng thư mục `HRM`. Để thử y như ví dụ, chép tệp `examples/hrm-slides.md` từ bộ vừa giải nén vào `HRM`. Mỗi lần mở một công cụ làm việc với tệp, chọn đúng thư mục môn này.
-- **Nếu AI chưa cài được.** Kiểm tra tên kho `golducker/ihons-study-plugin` và thư mục môn trước khi đồng ý cho AI ghi tệp. Các bước chép thư mục bên dưới đủ để cài thủ công. Nếu công cụ chỉ có cửa sổ chat, nội dung bạn gửi sẽ áp dụng trong cuộc trò chuyện đó. Mở một chat mới, bạn có thể dán lại hướng dẫn hoặc dùng tính năng lưu skill nếu tài khoản có hỗ trợ.
-
-### ChatGPT
-
-1. Mở một chat mới. Nhấn **+ → Add photos & files** để gửi slide và tệp của skill, hoặc dán nội dung vào ô chat. Cách dán dùng được cả trên điện thoại và khi tài khoản Free đã hết lượt tải tệp. Gói Plus có hạn mức cao hơn. [Tải tệp trong ChatGPT](https://help.openai.com/en/articles/8555545-uploading-files-and-audio-to-chatgpt) · [ChatGPT Free](https://help.openai.com/en/articles/9275245-chatgpt-free-tier-faq)
-2. Thử với Grill Me. Sau khi đưa phần hướng dẫn và đoạn slide về Company A vào chat, gửi `Challenge my claim that any employee training is soft HRM. Ask one question at a time and wait for my answer.` AI sẽ hỏi căn cứ công ty dùng để duyệt đào tạo, rồi chờ bạn trả lời.
-3. Với tài khoản cá nhân Free hoặc Plus, có thể tiếp tục dùng theo hai bước trên. Nếu dùng tài khoản Business, Enterprise, Healthcare hoặc Edu đủ điều kiện và được quản trị viên cho phép, mở **Plugins → Skills → Add → Upload from your computer** để tải một skill lên và dùng lại sau. [Skills trong ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-
-### Claude
-
-1. Mở chat mới, nhấn **+ → Add files or photos** và chọn slide. Dán nội dung Prompt Kit hoặc đính kèm tệp của skill. Tài khoản Free và các gói trả phí đều có thể dùng cách này. Thử gửi `Use the outline template from Prompt Kit. Plan a study guide from these slides. Wait for my approval before writing HTML.` Claude sẽ trả dàn ý để bạn duyệt. [Đính kèm tệp trong Claude](https://support.claude.com/en/articles/8241126-upload-files-to-claude) · [Hạn mức Claude Pro](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan)
-2. Muốn Claude dùng lại skill ở buổi sau, nén riêng thư mục của skill đó, chẳng hạn `prompt-kit`, thành `prompt-kit.zip`. Bên trong ZIP cần có `prompt-kit/SKILL.md`. Trong Claude, vào **Settings → Capabilities** và bật **Code execution and file creation** (có giao diện ghi **Create and edit files**). Mở **Customize → Skills → + → Create skill → Upload a skill**, chọn tệp ZIP rồi bật skill. Lặp lại cho skill khác. Tài khoản Free cá nhân cũng có tính năng này. Nếu dùng tài khoản trường, quyền truy cập phụ thuộc quản trị viên. [Dùng skill trong Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-3. **Nếu dùng Claude Cowork.** Trong Claude Desktop, kết nối thư mục môn học, chép thư mục `skills` vào đó rồi gửi `Read skills/slide-viva/SKILL.md, then quiz me on the attached notes in English.` Cowork cần gói có quyền truy cập và ứng dụng desktop đang mở để đọc tệp trên máy. [Claude Cowork](https://support.claude.com/en/articles/13345190-get-started-with-claude-cowork)
-
-### Gemini
-
-1. Đăng nhập Gemini, mở một chat và chọn **Add files (+) → Upload files** để gửi slide. Đính kèm hoặc dán hướng dẫn của skill. Trên điện thoại có thể dán cả hướng dẫn lẫn đoạn slide vào ô chat.
-2. Ví dụ, sau khi gửi hướng dẫn Caveman và ghi chú HRM mẫu, gõ `Explain in one line why an ASEAN-only search is regiocentric. Keep the HRM term.` Một câu trả lời đủ ý là *“ASEAN-only pool. One region. Regiocentric.”*
-3. Gói miễn phí cho phép tải tệp trong hạn mức. Các gói Google AI đủ điều kiện có hạn mức cao hơn. Nếu Gemini không đọc được Drive của trường, hãy tải bản sao được phép dùng và chọn **Upload files**, hoặc dán trực tiếp đoạn đang học. [Tệp và hạn mức trong Gemini](https://support.google.com/gemini/answer/14903178?hl=en)
-
-### Codex
-
-1. Trên máy tính, mở Codex qua ứng dụng ChatGPT desktop, tiện ích Codex trong trình soạn thảo, hoặc Codex CLI. Đăng nhập bằng tài khoản ChatGPT và chọn thư mục môn. Codex có trên cả gói Free và trả phí, với hạn mức khác nhau. [Codex theo gói ChatGPT](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
-2. Trong thư mục môn, tạo thư mục `.agents`, rồi chép nguyên thư mục `skills` từ bộ đã giải nén vào đó. Nếu đã có `.agents/skills`, chép các thư mục con còn thiếu và giữ các tệp phụ đi kèm. Nếu trùng tên, kiểm tra bản muốn dùng trước khi thay. Trên macOS, nhấn **Cmd + Shift + .** trong Finder để hiện thư mục bắt đầu bằng dấu chấm. Sau khi chép, bạn sẽ thấy các đường dẫn như sau.
-
-```text
-HRM/
-  hrm-slides.md
-  .agents/
-    skills/
-      prompt-kit/SKILL.md
-      grill-me/SKILL.md
-      caveman/SKILL.md
-      ponytail/SKILL.md
-      slide-viva/SKILL.md
-      humanizer/SKILL.md
-```
-
-3. Mở một phiên Codex mới trong thư mục môn. Gõ `$` để chọn skill hoặc `/skills` để xem danh sách. Sao chép câu thử bên dưới. Nếu chưa thấy skill, kiểm tra mình đã mở đúng thư mục và đường dẫn không bị lồng thành `skills/skills`. Muốn dùng chung một lần cài cho mọi môn trên máy, có thể đặt sáu thư mục skill vào `~/.agents/skills/` trong thư mục người dùng. [Cách gọi skill trong Codex](https://learn.chatgpt.com/docs/build-skills)
-
-```text
-$prompt-kit goal: Help me study soft and hard HRM using hrm-slides.md. Prompt only.
-```
-
-### Claude Code
-
-1. Mở Claude Code trong thư mục môn qua ứng dụng, hoặc mở terminal tại thư mục đó rồi gõ `claude` nếu đã cài bản dòng lệnh. Đăng nhập bằng tài khoản có quyền dùng Claude Code, chẳng hạn Claude Pro, hoặc tài khoản Claude Console đã bật thanh toán API. Với Claude Free, bạn có thể thực hành cả sáu ví dụ ngay trong Claude bằng cách dán nội dung. [Quyền truy cập và ứng dụng Claude Code](https://code.claude.com/docs/en/quickstart)
-2. Trong **ô trò chuyện của Claude Code**, gửi hai dòng dưới đây, mỗi lần một dòng. Dòng đầu thêm kho i-Hons vào danh sách nguồn plugin. Dòng sau mở phần cài. Chọn **Install for you, in this repo only** để dùng riêng trong thư mục môn.
-
-```text
-/plugin marketplace add golducker/ihons-study-plugin
-/plugin install ihons@ihons-study
-```
-
-3. Nếu đã có bản ZIP trên máy, có thể thay dòng đầu bằng `/plugin marketplace add C:/Study/ihons-study-plugin-main`, đổi phần đường dẫn thành thư mục thật có `.claude-plugin/marketplace.json`. Nếu đường dẫn chứa dấu cách, dùng lệnh với tên repo ở trên cho dễ. Nếu đang cài bằng terminal, sau khi thêm nguồn, chạy `claude plugin install ihons@ihons-study --scope local` ngay trong thư mục môn. Phạm vi `local` áp dụng riêng cho bạn trong môn này, `project` dành cho nhóm dùng chung thư mục và `user` áp dụng cho mọi thư mục của bạn trên máy. [Nguồn plugin và phạm vi cài đặt](https://code.claude.com/docs/en/plugins/install)
-4. Gõ `/ihons:` để xem các skill hoặc gửi câu thử sau. Nếu danh sách chưa xuất hiện, gõ `/plugin`, kiểm tra mục **Installed**, rồi mở phiên mới trong thư mục môn. [Cách gọi skill trong Claude Code](https://code.claude.com/docs/en/skills)
-
-```text
-/ihons:prompt-kit goal: Help me study soft and hard HRM using hrm-slides.md. Prompt only.
-```
-
-### Google Antigravity
-
-1. Trên máy tính, mở Antigravity rồi chọn thư mục môn làm **workspace**, tức thư mục AI được phép làm việc. Tài khoản Google cá nhân có gói miễn phí. Hạn mức và quyền dùng mô hình tùy gói Google AI. Tài khoản Google Workspace của trường có thể chịu thêm cài đặt của quản trị viên. [Các gói Antigravity](https://antigravity.google/docs/plans)
-2. Trong thư mục môn, tạo `.agents` rồi chép nguyên thư mục `skills` vào đó. Nếu đã cài bằng Codex trong cùng thư mục, dùng luôn bản đó. Kiểm tra có tệp `HRM/.agents/skills/prompt-kit/SKILL.md`, rồi mở lại thư mục môn. [Vị trí thư mục skill của Antigravity](https://codelabs.developers.google.com/getting-started-with-antigravity-skills)
-3. Trong **Antigravity App**, gửi câu dưới đây. Trong **Antigravity IDE**, mở **Customizations** ở khung agent rồi gõ `Read .agents/skills/prompt-kit/SKILL.md. Use the goal template with my course notes. Prompt only.` Trong **Antigravity CLI**, gõ `/skills reload` để nạp lại sau khi chép. [Cách dùng skill theo từng giao diện](https://antigravity.google/docs/skills/)
-
-```text
-/prompt-kit goal: Help me study soft and hard HRM using hrm-slides.md. Prompt only.
-```
-
-### Thử trong một phút
-
-Nếu bạn đang dùng ChatGPT, Claude hoặc Gemini, gửi nội dung Prompt Kit cùng một đoạn ghi chú của môn rồi nhập câu này. Ví dụ bên dưới dùng ghi chú HRM đã có ngay trong README.
-
-```text
-Use the attached or pasted Prompt Kit instructions and my HRM notes. Use the goal template: Help me study soft and hard HRM. Prompt only.
-```
-
-Đọc prompt AI trả về. Mục **Goal** nêu bạn muốn học được gì. **Context** chỉ ra tài liệu sẽ dùng. **Done when** có 2–4 tiêu chí kiểm tra được, chẳng hạn phân loại đúng hai quyết định đào tạo và dẫn một chi tiết trong slide cho từng quyết định. Bạn có thể sửa các tiêu chí rồi gửi lại prompt đó để bắt đầu ôn. Nếu AI bắt đầu giảng bài ngay, thêm `Prompt only` vào cuối yêu cầu. Nếu muốn kiểm tra khả năng dùng lại sau khi cài vào thư mục, mở một phiên mới ở cùng thư mục và thử lại bằng lệnh của ứng dụng.
 
 ## Cách gọi và sử dụng sáu skill
 
