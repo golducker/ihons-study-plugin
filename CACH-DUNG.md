@@ -1,6 +1,6 @@
-# Dùng sáu skill để ôn HRM
+# Cách dùng sáu skill cho môn bạn đang học
 
-Bạn có thể thử ngay với [bốn slide HRM mẫu](examples/hrm-slides.md). Đây là tình huống giả định để luyện tập. Khi ôn thi, hãy dùng slide và đề cương của lớp. Nếu bạn đang dùng AI trong thư mục môn học, chép tệp `hrm-slides.md` vào thư mục đang mở. Nếu đang chat, đính kèm tệp hoặc dán phần slide cần dùng.
+Mỗi ví dụ dùng [bốn slide HRM mẫu](examples/hrm-slides.md) để bạn có thể thử ngay và đối chiếu kết quả. Để áp dụng cho môn của mình, hãy thay tên chủ đề trong câu lệnh và dùng slide, bài tập hoặc đề cương của lớp. Nếu bạn đang dùng AI trong thư mục môn học, chép tệp `hrm-slides.md` vào thư mục đang mở. Nếu đang chat, đính kèm tệp hoặc dán phần slide cần dùng.
 
 ## Chọn đúng cách gọi skill
 

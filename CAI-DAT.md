@@ -1,6 +1,6 @@
 # Dùng bộ skill i-Hons trên ứng dụng của bạn
 
-Bạn có thể thử ngay với một câu hỏi HRM trong ChatGPT, Claude hoặc Gemini, kể cả trên điện thoại. Nếu học nhiều buổi với cùng một thư mục slide trên máy tính, xem phần **Codex**, **Claude Code** hoặc **Google Antigravity** để gọi lại các skill ở buổi sau.
+Bạn có thể thử ngay với một câu hỏi của môn mình đang học trong ChatGPT, Claude hoặc Gemini, kể cả trên điện thoại. Nếu học nhiều buổi với cùng một thư mục slide trên máy tính, xem phần **Codex**, **Claude Code** hoặc **Google Antigravity** để gọi lại các skill ở buổi sau.
 
 ## Một câu để AI giúp bạn bắt đầu
 

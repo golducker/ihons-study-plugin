@@ -7,9 +7,9 @@
     {
       "name": "ihons",
       "version": "1.1.0",
-      "description": "Six study skills to write clearer prompts, practise HRM cases, build a review page and edit academic prose.",
+      "description": "Six skills for studying any subject with your course materials: write prompts, practise questions, test your reasoning and revise your work.",
       "source": "./"
     }
   ],
-  "description": "Study tools accompanying the i-Hons HRM video, with source-grounded quizzes and prompts."
+  "description": "Study tools for FTU i-Hons students to use with slides, readings and assignments from any course."
 }
