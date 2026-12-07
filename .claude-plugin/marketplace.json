@@ -1,0 +1,15 @@
+{
+  "name": "ihons-study",
+  "owner": {
+    "name": "Ban Chuyên môn, Mạng lưới Sinh viên i-Hons"
+  },
+  "plugins": [
+    {
+      "name": "ihons",
+      "version": "1.1.0",
+      "description": "Six study skills to write clearer prompts, practise HRM cases, build a review page and edit academic prose.",
+      "source": "./"
+    }
+  ],
+  "description": "Study tools accompanying the i-Hons HRM video, with source-grounded quizzes and prompts."
+}

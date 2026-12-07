@@ -1,0 +1,15 @@
+Component licences
+
+Matt Pocock's interview procedure, Dietrich Gebert's Ponytail skill and Siqi Chen's Humanizer skill are included under their respective MIT licences:
+
+    licenses/grill-me-MIT.txt
+    licenses/ponytail-MIT.txt
+    licenses/humanizer-MIT.txt
+
+The included Caveman material is distributed under the terms documented by its upstream project:
+
+    licenses/caveman-Apache-2.0.txt
+    licenses/caveman-MIT.txt
+    licenses/caveman-NOTICE.txt
+
+No separate open-source licence for gng's Prompt Kit or the original i-Hons teaching materials is specified in this bundle. The third-party licences above apply to their respective components. See THIRD-PARTY-NOTICES.md for credits, versioned sources and descriptions of local modifications.
